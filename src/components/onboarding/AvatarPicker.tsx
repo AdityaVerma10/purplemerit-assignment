@@ -40,8 +40,7 @@ export function AvatarPicker({
     <button
       type="button"
       onClick={onPick}
-      aria-label="Upload a profile photo"
-      aria-invalid={invalid || undefined}
+      aria-label={invalid ? "Upload a profile photo (required)" : "Upload a profile photo"}
       className="relative size-[90px] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ink-900/25 focus-visible:ring-offset-2"
     >
       <span

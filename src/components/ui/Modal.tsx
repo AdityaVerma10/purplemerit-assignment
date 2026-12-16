@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
@@ -25,13 +25,15 @@ export function Modal({
   dismissOnScrim?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  // Captured during render, before any child autoFocus moves focus into the dialog.
+  const [opener] = useState(() => (typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null)));
 
   useEffect(() => {
-    const previous = document.activeElement as HTMLElement | null;
-    const first = ref.current?.querySelector<HTMLElement>(
-      "[autofocus], button:not([disabled]), input, textarea, select, a[href]",
-    );
-    first?.focus();
+    const first =
+      ref.current?.querySelector<HTMLElement>("[autofocus]") ??
+      ref.current?.querySelector<HTMLElement>("button:not([disabled]), input, textarea, select, a[href]");
+    // React's autoFocus focuses during commit (no DOM attribute), so respect it.
+    if (!ref.current?.contains(document.activeElement)) first?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "Tab" && ref.current) {
@@ -56,9 +58,9 @@ export function Modal({
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
-      previous?.focus?.();
+      opener?.focus?.();
     };
-  }, [onClose]);
+  }, [onClose, opener]);
 
   const pinned = /\btop-/.test(className ?? "");
 
@@ -67,7 +69,7 @@ export function Modal({
       <div
         aria-hidden
         onClick={dismissOnScrim ? onClose : undefined}
-        className={cn("absolute inset-0 animate-fade-in", scrim === "dark" ? "bg-[#18171d]/40" : "bg-white/[0.17]")}
+        className={cn("absolute inset-0 animate-fade-in", scrim === "dark" ? "bg-[#18171d]/45" : "bg-white/[0.17]")}
       />
       <div
         ref={ref}
