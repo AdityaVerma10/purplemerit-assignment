@@ -40,5 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# figma export cache
+# figma export cache (local only)
 /design/

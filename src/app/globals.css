@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Design tokens pulled from the Figma file (via the Figma REST API).
+ * Names follow how the colours are used in the design, not their hue.
+ */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter-family), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-family), ui-sans-serif, system-ui, sans-serif;
+
+  /* Ink (text + primary) */
+  --color-ink-950: #17171c;
+  --color-ink-900: #18171d;
+  --color-ink-800: #353241;
+  --color-ink-600: #5f5f69;
+  --color-ink-500: #6c6c77;
+  --color-ink-400: #8a8a96;
+  --color-ink-300: #a6a6ad;
+  --color-ink-200: #c8c7d0;
+
+  /* Surfaces & lines */
+  --color-line: #e2e0e6;
+  --color-line-soft: #f0eeeb;
+  --color-line-muted: #ededed;
+  --color-surface: #f5f6f9;
+  --color-surface-warm: #f1f0ec;
+  --color-surface-paper: #fafaf8;
+  --color-disabled: #e5e5e8;
+  --color-night: #2e2d34;
+
+  /* Status */
+  --color-danger: #db332e;
+  --color-danger-soft: #e5484d;
+  --color-danger-text: #9c2226;
+  --color-warning-bg: #fff4e5;
+  --color-warning-text: #b06810;
+  --color-success: #339933;
+  --color-success-strong: #2e9260;
+  --color-brand: #592eff;
+
+  /* Shadows */
+  --shadow-card: 0 4px 12px 0 rgb(0 0 0 / 0.08);
+  --shadow-card-lg: 0 4px 16px 0 rgb(0 0 0 / 0.06);
+  --shadow-modal: 0 12px 40px 0 rgb(0 0 0 / 0.25);
+  --shadow-pop: 0 8px 24px 0 rgb(0 0 0 / 0.12);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Remove number-input spinners for the OTP boxes */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fade-in 160ms ease-out both;
+}
+
+@utility animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility animate-slide-in-right {
+  animation: slide-in-right 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@utility animate-toast-in {
+  animation: toast-in 200ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Zoom slider in the crop dialog: 4px #E2E0E6 track, 18px #D9D9D9 thumb */
+.zoom-slider {
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+.zoom-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.zoom-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+.zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d9d9d9;
+  border: 0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.zoom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #d9d9d9;
+  border: 0;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.zoom-slider:focus-visible {
+  outline: none;
+}
+.zoom-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px rgb(24 23 29 / 0.2);
+}
+
+/* Thin grey scrollbar on the website preview, as drawn in the design */
+.preview-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #8a8a94 #d9d9d9;
+}
+.preview-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.preview-scroll::-webkit-scrollbar-track {
+  background: #d9d9d9;
+  border-radius: 100px;
+}
+.preview-scroll::-webkit-scrollbar-thumb {
+  background: #8a8a94;
+  border-radius: 100px;
+  border: 1px solid #d9d9d9;
 }
