@@ -2,8 +2,8 @@
 
 Frontend assignment for **PurpleMerit**: a pixel-faithful build of the *Creator Registration & Login* and *Bookings* flows from the provided Figma file.
 
-- **Live demo:** https://purplemerit-assignment-sable.vercel.app
-- **All screens index:** https://purplemerit-assignment-sable.vercel.app/demo
+- **Live demo:** https://aditya-verma-purplemerit.vercel.app
+- **All screens index:** https://aditya-verma-purplemerit.vercel.app/demo
 - The `/demo` page links to all 45 frames/states with notes on how to trigger each variant.
 
 ## Tech stack
