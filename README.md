@@ -2,8 +2,9 @@
 
 Frontend assignment for **PurpleMerit**: a pixel-faithful build of the *Creator Registration & Login* and *Bookings* flows from the provided Figma file.
 
-- **Live demo:** _add Vercel URL_
-- **Every screen in one place:** [`/demo`](./src/app/demo/page.tsx) — links to all 45 frames/states with notes on how to trigger each variant.
+- **Live demo:** https://purplemerit-assignment-sable.vercel.app
+- **All screens index:** https://purplemerit-assignment-sable.vercel.app/demo
+- The `/demo` page links to all 45 frames/states with notes on how to trigger each variant.
 
 ## Tech stack
 
@@ -33,7 +34,7 @@ npm run dev     # http://localhost:3000
 npm run build && npm start
 ```
 
-Optional: `NEXT_PUBLIC_SITE_URL` sets the canonical URL used by metadata, `robots.txt` and `sitemap.xml`.
+Optional: `NEXT_PUBLIC_SITE_URL` sets the canonical URL used by metadata, `robots.txt` and `sitemap.xml` (on Vercel it defaults to the production domain).
 
 ### Demo credentials
 
